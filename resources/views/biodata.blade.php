@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,9 +37,6 @@
             </div>
 
             <div class="card-body">
-                @if(session('success'))
-                    <div class="alert alert-success">{{ session('success') }}</div>
-                @endif
 
                 <table class="table table-striped">
                     <thead>
@@ -54,25 +52,24 @@
                     </thead>
                     <tbody>
                         @foreach ($siswa as $data)
-                        <tr>
-                            <td>{{ $data->id_siswa }}</td>
-                            <td>{{ $data->nama_siswa }}</td>
-                            <td>{{ $data->jenis_kelamin }}</td>
-                            <td>{{ $data->tempat_lahir }}</td>
-                            <td>{{ $data->tanggal_lahir }}</td>
-                            <td>{{ $data->alamat }}</td>
-                            <td>
-                                <a class="btn btn-warning btn-sm" href="/biodata/{{ $data->id_siswa }}/edit">Edit</a>
-                                <a class="btn btn-info btn-sm" href="/biodata/{{ $data->id_siswa }}">Detail</a>
+                            <tr>
+                                <td>{{ $data->id_siswa }}</td>
+                                <td>{{ $data->nama_siswa }}</td>
+                                <td>{{ $data->jenis_kelamin }}</td>
+                                <td>{{ $data->tempat_lahir }}</td>
+                                <td>{{ $data->tanggal_lahir }}</td>
+                                <td>{{ $data->alamat }}</td>
+                                <td>
+                                    <a class="btn btn-warning btn-sm" href="/biodata/{{ $data->id_siswa }}/edit">Edit</a>
+                                    <a class="btn btn-info btn-sm" href="/biodata/{{ $data->id_siswa }}">Detail</a>
 
-                                <form action="/biodata/{{ $data->id_siswa }}" 
-                                      method="POST" class="d-inline">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button class="btn btn-danger btn-sm">Hapus</button>
-                                </form>
-                            </td>
-                        </tr>
+                                    <form action="/biodata/{{ $data->id_siswa }}" method="POST" class="d-inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="btn btn-danger btn-sm btn-delete">Hapus</button>
+                                    </form>
+                                </td>
+                            </tr>
                         @endforeach
                     </tbody>
                 </table>
@@ -80,5 +77,45 @@
             </div>
         </div>
     </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // KONFIRMASI HAPUS
+        document.querySelectorAll('.btn-delete').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                let form = this.closest('form');
+
+                Swal.fire({
+                    title: "Yakin mau hapus?",
+                    text: "Data ga bisa balik lagi setelah dihapus!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#d33",
+                    cancelButtonColor: "#3085d6",
+                    confirmButtonText: "Ya, hapus!",
+                    cancelButtonText: "Batal"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+
+        @if(session('success'))
+            Swal.fire({
+                icon: "success",
+                title: "Berhasil!",
+                text: "{{ session('success') }}",
+                timer: 2000,
+                showConfirmButton: false
+            });
+        @endif
+    </script>
+
 </body>
+
 </html>
